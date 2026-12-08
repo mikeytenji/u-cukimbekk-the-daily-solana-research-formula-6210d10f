@@ -14,4 +14,8 @@ if (!outDir) {
 }
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, "entry.txt"), text, "utf8");
+const roundTrip = fs.readFileSync(path.join(outDir, "entry.txt"), "utf8");
+if (roundTrip.length !== text.length) {
+  throw new Error("entry.txt round-trip length mismatch");
+}
 process.stdout.write(text + String.fromCharCode(10));
