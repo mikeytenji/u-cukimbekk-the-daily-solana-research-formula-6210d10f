@@ -4,6 +4,7 @@ const text = "SOL DAILY 06:00 UTC. 1) PULL: Helius DAS (new mints, LP changes), 
 if (text.length < 1 || text.length > 600) {
   throw new Error("entry length out of range");
 }
+if (text.trim().length === 0) { throw new Error('Entry text must not be empty or whitespace only'); }
 let outDir = process.env.MAKEFUN_OUTPUT_DIR;
 const botDir = process.env.MAKEFUN_BOT_DIR;
 if (!outDir) {
